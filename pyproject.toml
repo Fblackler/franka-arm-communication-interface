@@ -7,10 +7,17 @@ name = "arm-voice"
 version = "0.1.0"
 description = "Local speech transcription for a voice-controlled arm"
 requires-python = ">=3.11"
-dependencies = ["openai-whisper", "sounddevice"]
+dependencies = [
+    "anthropic>=2.10.0",
+    "openai>=3.55.1",
+    "openai-whisper",
+    "python-dotenv>=1.2.4",
+    "sounddevice",
+]
 
 [project.scripts]
-arm-voice = "arm_voice.cli:main"
+arm-voice = "main:main"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["main", "transcription", "luna", "haiku", "movement"]

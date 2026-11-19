@@ -1,6 +1,6 @@
 # Arm Voice
 
-First milestone: record a spoken command and transcribe it locally using OpenAI Whisper. No API key is needed. Robot control and LLM integration are future steps.
+Hold Space to record a spoken command, transcribe it locally with Whisper, and print the language model's reply in the terminal.
 
 ## Setup
 
@@ -12,27 +12,18 @@ uv sync
 
 `uv.lock` records the resolved dependency versions. Keep it with the project and use `uv sync --locked` to install those versions. No environment activation is needed.
 
-## Try your microphone
+## Run the voice pipeline
 
-From this directory:
+Choose one model. Set `OPENAI_API_KEY` in `.env` for `--luna`, or `ANTHROPIC_API_KEY` for `--haiku`.
 
 ```sh
-uv run arm-voice --seconds 5
+uv run --env-file .env arm-voice --luna
 ```
 
-The default English model (`base.en`) downloads on its first use. Once loaded, press Enter and say a command such as “move the arm to the home position”. Recording stops after five seconds and the transcript appears. macOS may ask for microphone access for your terminal or Codex; enable it in System Settings → Privacy & Security → Microphone if needed.
+When prompted, hold Space in the macOS terminal while speaking. Release it to transcribe and send your command to the model. The terminal prints the transcript and the reply. Press Esc while waiting to cancel. Each recording is limited to 15 seconds.
+
+For transcription only, run `uv run python src/transcription.py`.
 
 Audio is processed locally in memory and is not saved. Whisper model weights are cached in `~/.cache/whisper`.
-
-To select a different microphone:
-
-```sh
-uv run arm-voice --devices
-uv run arm-voice --device 0
-```
-
-Replace `0` with the input device number listed on your machine.
-
-Use `--model tiny.en` for a smaller model, or `--model small.en` to try a larger one. The initial implementation uses CPU inference for a straightforward baseline.
 
 Upstream: https://github.com/openai/whisper

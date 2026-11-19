@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arm-voice"
+version = "0.1.0"
+description = "Local speech transcription for a voice-controlled arm"
+requires-python = ">=3.11"
+dependencies = ["openai-whisper", "sounddevice"]
+
+[project.scripts]
+arm-voice = "arm_voice.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

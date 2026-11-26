@@ -1,11 +1,11 @@
 from anthropic import Anthropic
 
-def call_haiku(prompt):
+def call_haiku(prompt, instructions):
     client = Anthropic()
     response = client.messages.create(
         model="claude-haiku-5-5",
         max_tokens=256,
-        system="Reply in one short sentence. If the command is unclear, ask one short question.",
+        system=instructions,
         messages=[{"role": "user", "content": prompt}]
     )
 

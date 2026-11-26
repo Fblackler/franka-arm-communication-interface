@@ -1,10 +1,10 @@
 from openai import OpenAI
 
-def call_luna(prompt):
+def call_luna(prompt, instructions):
     client = OpenAI()
     response = client.responses.create(
         model="gpt-6-luna",
-        instructions="Reply in one short sentence. If the command is unclear, ask one short question.",
+        instructions=instructions,
         input=prompt
     )
     usage = response.usage
